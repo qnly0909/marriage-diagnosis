@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>結婚願望診断</title>
+    <link rel="stylesheet" href="Untitled1.css">
+</head>
+<body>
+
+    <main class="container">
+        
+        <!-- プロフィール入力画面 -->
+        <div id="profileScreen">
+            <h1>💍 結婚願望診断</h1>
+            <p class="subtitle">まずはプロフィールを入力しよう！</p>
+            
+            <label>職業</label>
+            <select id="job">
+                <option value="">選択してください</option>
+                <option>学生</option>
+                <option>会社員</option>
+                <option>自営業</option>
+                <option>公務員</option>
+                <option>その他</option>
+                <option>回答しない</option>
+            </select>
+            
+            <label>年齢</label>
+            <input type="number" id="age" placeholder="例：18" min="1" max="120">
+            
+            <label>趣味</label>
+            <input type="text" id="hobby" placeholder="例：音楽、旅行、ゲーム">
+            
+            <label>性別</label>
+            <select id="gender">
+                <option value="">選択してください</option>
+                <option>男性</option>
+                <option>女性</option>
+                <option>その他</option>
+                <option>回答しない</option>
+            </select>
+            
+            <button id="profileButton">次へ</button>
+        </div>
+        
+        <!-- 診断スタート画面 -->
+        <div id="startScreen" style="display: none;">
+              <h1>💍 結婚願望診断</h1>
+              <p class="subtitle">あなたの結婚したい度は何％？</p>
+              <p>30個の質問に答えて、あなたの結婚観を診断しよう！</p>
+              <button id="startButton">診断スタート</button>
+        </div>
+       　
+       　<!-- 質問画面 -->
+        <div id="questionScreen" style="display: none;">
+       　     <p id="questionNumber">質問 1 / 30</p>
+       　     
+       　     <div class="progress-container">
+       　         <div id="progressBar"></div>
+       　     </div>
+       　     <h2 id="questionText"></h2>
+       　    
+       　     <button class="answerButton">とてもそう思う</button>
+       　     <button class="answerButton">まあまあそう思う</button>
+       　     <button class="answerButton">どちらともいえない</button>
+       　     <button class="answerButton">あまりそう思わない</button>
+       　     <button class="answerButton">まったくそう思わない</button>
+       　     
+       　     <div class="navigation">
+       　         <button id="backButton">← 前の質問へ</button>
+       　     </div>
+       　</div>
+　　</main>
+
+    <script src="Untitled1.js"></script>
+</body>
+</html>
