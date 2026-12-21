@@ -178,29 +178,79 @@ answerButtons.forEach(function(button, index) {
 // 8. 診断結果を表示する
 // ==================================
 
+
 function showResult() {
 
   const result = Math.round(totalScore / questions.length);
+  
+  // 結婚したい度によってタイプを決める
+  let type = "";
 
+  if (result >= 80) {
+    type = "💍 結婚に前向きタイプ";
+  } else if (result >= 60) {
+    type = "🌸 ゆっくり結婚タイプ";
+  } else if (result >= 40) {
+    type = "🍀 自分の時間も大切タイプ";
+  } else if (result >= 20) {
+    type = "🌱 まだまだ自由タイプ";
+  } else {
+    type = "🕊️ 結婚にこだわらないタイプ";
+  }
+
+  // ランダムな4桁の番号を作る
+  const randomNumber = Math.floor(Math.random() * 9000) + 1000;
+
+  // ① 4桁の番号を表示
   questionScreen.innerHTML =
-
     "<h2>💍 診断終了！</h2>" +
+    "<p>あなたの4桁の番号は...</p>" +
+    "<h1 style='font-size: 45px; color: #d989ad;'>" + randomNumber + "</h1>" +
+    "<p>この番号を覚えておいてください。</p>" +
+    "<button id='nextButton'>次へ</button>";
 
-    "<p>あなたの結婚したい度は...</p>" +
+  // ② 次へボタンを押したら入力画面へ
+  document.getElementById("nextButton").addEventListener("click", function() {
 
-    "<h1>" + result + "%</h1>" +
+    questionScreen.innerHTML =
+      "<h2>番号を入力してください</h2>" +
+      "<p>先ほど表示された4桁の番号を入力してください。</p>" +
+      "<input type='text' id='numberInput' maxlength='4' inputmode='numeric' placeholder='4桁の番号'>" +
+      "<br><br>" +
+      "<button id='checkButton'>結果を見る</button>" +
+      "<p id='errorMessage' style='color: red;'></p>";
 
-    "<hr>" +
+    // ③ 入力された番号を確認
+    document.getElementById("checkButton").addEventListener("click", function() {
 
-    "<h2>あなたのプロフィール</h2>" +
+      const inputNumber = document.getElementById("numberInput").value;
 
-    "<p>職業：" + escapeHTML(profile.job) + "</p>" +
+      if (inputNumber === String(randomNumber)) {
 
-    "<p>年齢：" + escapeHTML(profile.age) + "歳</p>" +
+        // ④ 正しい番号なら診断結果を表示
+        questionScreen.innerHTML =
+          "<h2>💍 診断結果！</h2>" +
+          "<p>あなたの結婚したい度は...</p>" +
+          "<h1>" + result + "%</h1>" +
+          "<h2>" + type + "</h2>" +
+          "<hr>" +
+          "<h2>あなたのプロフィール</h2>" +
+          "<p>職業：" + escapeHTML(profile.job) + "</p>" +
+          "<p>年齢：" + escapeHTML(profile.age) + "歳</p>" +
+          "<p>趣味：" + escapeHTML(profile.hobby || "未入力") + "</p>" +
+          "<p>性別：" + escapeHTML(profile.gender) + "</p>";
 
-    "<p>趣味：" + escapeHTML(profile.hobby || "未入力") + "</p>" +
+      } else {
 
-    "<p>性別：" + escapeHTML(profile.gender) + "</p>";
+        // 番号が違う場合
+        document.getElementById("errorMessage").textContent =
+          "番号が違います。もう一度確認してください。";
+
+      }
+
+    });
+
+  });
 
 }
 
